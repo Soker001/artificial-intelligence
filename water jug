@@ -1,0 +1,32 @@
+from collections import deque
+def water_jug(capacity1, capacity2, target):
+    visited = set()
+    queue = deque([(0, 0)])
+
+    while queue:
+        x, y = queue.popleft()
+
+        if (x, y) in visited:
+            continue
+
+        visited.add((x, y))
+        print(x, y)
+
+        if x == target or y == target:
+            print("Target achieved!")
+            return
+
+        queue.append((capacity1, y))
+        queue.append((x, capacity2))
+        queue.append((0, y))
+        queue.append((x, 0))
+
+        pour = min(x, capacity2 - y)
+        queue.append((x - pour, y + pour))
+
+        pour = min(y, capacity1 - x)
+        queue.append((x + pour, y - pour))
+
+    print("No solution")
+
+water_jug(4, 8, 2)
