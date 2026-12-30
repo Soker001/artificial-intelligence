@@ -1,0 +1,20 @@
+room = {
+    'A': 'Dirty',
+    'B': 'Dirty'
+}
+location = 'A'
+while 'Dirty' in room.values():
+    print("Vacuum cleaner is in room", location)
+
+    if room[location] == 'Dirty':
+        print("Cleaning room", location)
+        room[location] = 'Clean'
+
+    else:
+        if location == 'A':
+            location = 'B'
+        else:
+            location = 'A'
+
+print("\nBoth rooms are clean!")
+print(room)
